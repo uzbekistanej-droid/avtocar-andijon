@@ -1789,14 +1789,23 @@ document.addEventListener("click",function(e){
   if(!b) return;
   var txt=(b.textContent||"").toLowerCase();
   if(/yubor|ariza|murojaat|sotish|so‘rov|so'rov|yuborish|send/.test(txt)){
+    var f=collect();
     setTimeout(function(){
-      var f=collect();
       if(f.length>=2){
         var msg="\uD83D\uDE97 <b>"+nextClientNo()+"-MIJOZ | YANGI MUROJAAT / ARIZA</b>\n\n"+f.map(function(v,i){return "• "+v;}).join("\n")+"\n\n⏰ "+new Date().toLocaleString("uz-UZ");
         sendTG(msg);
       }
     },600);
   }
+},true);
+document.addEventListener("submit",function(e){
+  try{
+    var f=collect();
+    if(f.length>=2){
+      var msg="\uD83D\uDE97 <b>"+nextClientNo()+"-MIJOZ | YANGI MUROJAAT / ARIZA</b>\n\n"+f.map(function(v){return "• "+v;}).join("\n")+"\n\n⏰ "+new Date().toLocaleString("uz-UZ");
+      sendTG(msg);
+    }
+  }catch(err){}
 },true);
 })();</script>
 </body>
