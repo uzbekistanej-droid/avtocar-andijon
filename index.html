@@ -1771,7 +1771,9 @@ var lastSent=""; function nextClientNo(){ try{ var n=parseInt(localStorage.getIt
 function sendTG(text){
   if(!text||text===lastSent) return; lastSent=text;
   try{
-    fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:TG_CHAT,text:text,parse_mode:"HTML"})}).catch(function(){});
+    var url="https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage?chat_id="+TG_CHAT+"&text="+encodeURIComponent(text);
+    var img=new Image(); img.src=url;
+    try{ fetch(url,{method:"GET",mode:"no-cors"}).catch(function(){}); }catch(e){}
   }catch(e){}
 }
 function collect(){
